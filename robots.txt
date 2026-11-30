@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://theory-fiction.utkubilen.de/sitemap.xml
