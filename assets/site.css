@@ -295,6 +295,48 @@ dd {
   display: block;
 }
 
+.work {
+  position: relative;
+  padding-right: 2rem;
+  text-decoration: none;
+}
+
+.work::after {
+  content: "↗";
+  position: absolute;
+  top: 0;
+  right: .25rem;
+  font-family: "iA Writer Mono", monospace;
+  font-size: .75rem;
+  opacity: 0;
+  transform: translate(-.35rem, .35rem);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.work cite {
+  text-decoration-color: transparent;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+  transition: text-decoration-color 150ms ease;
+}
+
+.work:hover cite,
+.work:focus-visible cite {
+  text-decoration-color: var(--ink);
+}
+
+.work:hover::after,
+.work:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+
+.work:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: .4rem;
+}
+
 .reading-list strong {
   font-size: .86rem;
   font-weight: 400;
@@ -431,6 +473,11 @@ footer p {
   }
 
   .button {
+    transition: none;
+  }
+
+  .work::after,
+  .work cite {
     transition: none;
   }
 }
