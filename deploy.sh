@@ -6,9 +6,13 @@ STAGING="/home/ubd/theory-fiction-site"
 WEBROOT="/var/www/theory-fiction.utkubilen.de"
 URL="https://theory-fiction.utkubilen.de/"
 
-rsync -az --delete \
-  --exclude ".git" \
-  --exclude ".DS_Store" \
+rsync -az --delete --delete-excluded \
+  --include "/assets/***" \
+  --include "/index.html" \
+  --include "/404.html" \
+  --include "/robots.txt" \
+  --include "/sitemap.xml" \
+  --exclude "*" \
   ./ "${HOST}:${STAGING}/"
 
 ssh "$HOST" \

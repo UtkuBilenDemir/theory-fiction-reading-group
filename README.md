@@ -13,6 +13,7 @@ Source: <https://github.com/UtkuBilenDemir/theory-fiction-reading-group>
 - Hosted by Nginx on `65.21.63.103`
 - Web root: `/var/www/theory-fiction.utkubilen.de`
 - Nginx site: `/etc/nginx/sites-available/theory-fiction`
+- Versioned Nginx reference: `ops/nginx.conf`
 - DNS: `A theory-fiction.utkubilen.de → 65.21.63.103`
 - HTTPS: Let's Encrypt certificate managed and renewed by Certbot
 - Registration: `mailto:` links to `theory-fiction@utkubilen.de`
@@ -26,7 +27,8 @@ Commit changes and run:
 ./deploy.sh
 ```
 
-The script uploads the working tree, installs it in the Nginx web root, and
+The script uploads only public site files (`index.html`, `404.html`, `assets/`,
+`robots.txt`, and `sitemap.xml`), installs them in the Nginx web root, and
 checks the live HTTPS response. It does not change DNS, Nginx, or certificates.
 
 ## Local preview
